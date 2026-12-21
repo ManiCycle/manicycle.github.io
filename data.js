@@ -3,9 +3,9 @@
 function coinDepositResults() {
   const trials = 13;
   const groups = [
-    {demos: 20, act: 0, wsp: 5},
-    {demos: 40, act: 7, wsp: 12},
-    {demos: 60, act: 12, wsp: 13}
+    {demos: 20, act: 0, updated: 5, method: 'WSP'},
+    {demos: 40, act: 7, updated: 12, method: 'WSP'},
+    {demos: 60, act: 12, updated: 13, method: 'Fine-tuning + WSP'}
   ];
   const first = groups[0];
   const series = (name, key) => ({
@@ -17,11 +17,11 @@ function coinDepositResults() {
     trials, groups,
     scope: trials + ' trials per policy at each training size',
     title: 'SO-101 coin deposit',
-    description: `With ${first.demos} demos, WSP raised success from ${first.act}/${trials} to ${first.wsp}/${trials}.`,
-    note: 'The 60-demo update also included fine-tuning.',
+    description: `With ${first.demos} demos, WSP raised success from ${first.act}/${trials} to ${first.updated}/${trials}.`,
+    note: 'The 20- and 40-demo policies used WSP alone. For 60 demos, ManiCycle fine-tuned ACT on nine of the original demonstrations, then edited the action head with WSP.',
     columnLabel: 'Training set',
     labels: groups.map(group => group.demos + ' demos'),
-    series: [series('Initial ACT', 'act'), series('WSP-edited ACT', 'wsp')],
+    series: [series('Initial ACT', 'act'), series('Updated ACT', 'updated')],
     type: 'bar'
   };
 }

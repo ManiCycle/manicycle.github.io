@@ -5,6 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="description" content="ManiCycle is a research system that closes the loop on robot policy self-improvement. Compare paired rollouts and explore the evaluation results.">
+  <link rel="canonical" href="https://manicycle.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ManiCycle">
+  <meta property="og:url" content="https://manicycle.github.io/">
+  <meta property="og:title" content="ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing">
+  <meta property="og:description" content="Watch a coding agent diagnose failed robot actions, edit policy weights or collect targeted corrections, and test the updated policy from the same starting states.">
+  <meta property="og:image" content="https://manicycle.github.io/assets/showcase/manicycle-social.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ManiCycle at Tsinghua University. A highlighted network weight and two robot grippers passing a cup.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing">
+  <meta name="twitter:description" content="Watch a coding agent diagnose failed robot actions, edit policy weights or collect targeted corrections, and test the updated policy from the same starting states.">
+  <meta name="twitter:image" content="https://manicycle.github.io/assets/showcase/manicycle-social.jpg">
+  <meta name="twitter:image:alt" content="ManiCycle at Tsinghua University. A highlighted network weight and two robot grippers passing a cup.">
   <title>ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="demos.css">
@@ -22,7 +38,7 @@
     <div class="nav shell">
       <a class="brand" href="#top" aria-label="ManiCycle home"><img width="31" height="31" src="assets/showcase/logo.png" alt=""><span>ManiCycle</span></a>
       <nav id="chapters" aria-label="Main navigation"><a href="#top" aria-current="location">Overview</a><a href="#real-robots">Tasks</a><a href="#hardware-demos">WSP</a><a href="#method">Method</a><a href="#run-recording">SO-101</a><a href="#replays">LIBERO</a><a href="#results">Results</a><a href="#citation">Cite</a></nav>
-      <a class="org-link" href="https://github.com/ManiCycle" aria-label="ManiCycle on GitHub" title="ManiCycle on GitHub">
+      <a class="org-link" href="https://github.com/ManiCycle/manicycle" target="_blank" rel="noopener" aria-label="ManiCycle code on GitHub (opens in a new tab)" title="View code on GitHub">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 .6A11.6 11.6 0 0 0 8.33 23.2c.58.1.8-.25.8-.56v-2.17c-3.24.71-3.92-1.37-3.92-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.09-.71.09-.71 1.17.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.26 3.37.97.1-.75.41-1.26.74-1.55-2.58-.29-5.3-1.29-5.3-5.75 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.11-3.09 0 0 .98-.31 3.19 1.2a11 11 0 0 1 5.82 0c2.22-1.51 3.19-1.2 3.19-1.2.64 1.61.24 2.8.12 3.09.74.82 1.19 1.86 1.19 3.13 0 4.47-2.72 5.45-5.31 5.74.42.37.79 1.07.79 2.15v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .6Z"/></svg>
       </a>
       <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="chapters"><span></span></button>
@@ -52,7 +68,7 @@
         </div>
         <div class="launchers">
           <button type="button" id="watch-film" aria-haspopup="dialog" aria-controls="demo-project-film" hidden>Watch film <span id="film-length"></span></button>
-          <a href="#real-robots">Robot demos <span aria-hidden="true">↘</span></a>
+          <a class="code-cta" href="https://github.com/ManiCycle/manicycle" target="_blank" rel="noopener" aria-label="Code on GitHub (opens in a new tab)">Code <span aria-hidden="true">↗</span></a>
           <a class="paper-cta" href="ManiCycle.pdf" target="_blank" rel="noopener" aria-label="Read the paper (PDF, opens in a new tab)" title="Read the paper (PDF, 16 pages)">
             <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 1h7l5 5v11H2zM9 1v5h5M5 9h6m-6 3h5"/></svg>Paper
           </a>
@@ -225,7 +241,7 @@
       <div class="section-heading">
         <p class="eyebrow"><span></span> LeRobot SO-101 · Coin deposit</p>
         <h2 id="timelapse-title">From 0 to 5 successful deposits.</h2>
-        <p>20 demonstrations. 13 trials per policy.</p>
+        <p>With 20 demonstrations, WSP raised success from 0/13 to 5/13.</p>
       </div>
       <div class="coin-summary surface">
         <div class="coin-focus">
@@ -237,10 +253,10 @@
         </div>
         <div class="coin-chart">
           <div class="coin-labels" aria-hidden="true">
-            <span>Training set</span><span>Initial ACT</span><span>After WSP</span>
+            <span>Training set</span><span>Initial ACT</span><span>Updated ACT</span>
           </div>
           <div id="coin-scores" role="group" aria-label="Successful deposits by training set. Choose a row to see success rates."></div>
-          <p>Each filled mark is a successful deposit.</p>
+          <p>Each filled mark represents a successful deposit. The 20- and 40-demo policies used WSP alone. The 60-demo policy used fine-tuning followed by WSP.</p>
         </div>
         <noscript>20 demos · 0/13 → 5/13<br>40 demos · 7/13 → 12/13<br>60 demos · 12/13 → 13/13</noscript>
       </div>

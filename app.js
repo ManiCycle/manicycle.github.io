@@ -812,19 +812,19 @@ function setupCoinChart({groups, trials, series, labels}) {
     Array.from(scores.children).forEach((row, i) => {
       row.setAttribute('aria-pressed', String(i === index));
     });
-    find('coin-training').textContent = labels[index] + ' · Success rate';
+    find('coin-training').textContent = labels[index] + ' · ' + groups[index].method;
     const after = document.createElement('strong');
     after.textContent = percent(series[1].values[index]);
     find('coin-rates').replaceChildren(percent(series[0].values[index]), ' → ', after);
   }
 
-  groups.forEach(({act, wsp}, index) => {
+  groups.forEach(({act, updated, method}, index) => {
     const row = document.createElement('button');
     row.type = 'button';
     row.setAttribute('aria-label', labels[index] + ', initial ACT ' + series[0].count[index] +
-      ', after WSP ' + series[1].count[index]);
+      ', after ' + method + ' ' + series[1].count[index]);
     row.textContent = labels[index];
-    [act, wsp].forEach((count, i) => {
+    [act, updated].forEach((count, i) => {
       const cell = document.createElement('span');
       const marks = document.createElement('span');
       marks.className = 'coin-marks';
@@ -923,7 +923,9 @@ function setupResults(results) {
     });
 
     function createPoint(series, s, key, x, y) {
-      const label = selected.labels[key];
+      const label = selected === results.so101 && s === 1
+        ? selected.labels[key] + ' · ' + selected.groups[key].method
+        : selected.labels[key];
       const name = s + '-' + key;
       const button = document.createElement('button');
       button.type = 'button';
@@ -1022,7 +1024,8 @@ function setupResults(results) {
     const body = table.createTBody();
     selected.labels.forEach((label, index) => {
       const row = body.insertRow();
-      header(row, label, 'row');
+      const rowLabel = selected === results.so101 ? label + ' · ' + selected.groups[index].method : label;
+      header(row, rowLabel, 'row');
       selected.series.forEach(series => {
         row.insertCell().textContent = series.values[index].toFixed(2) + '% (' + series.count[index] + ')';
       });
@@ -1268,7 +1271,7 @@ function setupBenchmark({libero,hardware,so101}) {
     ['LIBERO', 'libero', rate(libero.series[0].count[0]), rate(libero.series[0].count[2]), 'Two updates'],
     ...[hardware, so101].flatMap(set => set.labels.map((label,i)=>[
       set === hardware ? label : 'SO-101 · '+label, set === hardware ? 'hardware' : 'so101',
-      rate(set.series[0].count[i]), rate(set.series[1].count[i]), 'WSP'
+      rate(set.series[0].count[i]), rate(set.series[1].count[i]), set === so101 ? set.groups[i].method : 'WSP'
     ]))
   ];
   for (const [label,mode,before,after,update] of rows) {
