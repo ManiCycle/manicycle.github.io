@@ -4,7 +4,7 @@
 
 This repository hosts the [ManiCycle project website](https://manicycle.github.io/). Explore real-robot demonstrations, compare policy updates and view the LIBERO results.
 
-[Download BibTeX](https://manicycle.github.io/manicycle.bib)
+[arXiv:2612.30834](https://arxiv.org/abs/2612.30834) · [Download BibTeX](https://manicycle.github.io/manicycle.bib)
 
 ## Citation
 
@@ -14,6 +14,9 @@ This repository hosts the [ManiCycle project website](https://manicycle.github.i
   author = {Jiang, Guangqi and Qu, Guanxing and Wang, Ningyue and Chen, Mengyu and
             Jia, Jia and Xu, Huazhe and Zou, Xueyan},
   year   = {2026},
-  url    = {https://manicycle.github.io/}
+  eprint = {2612.30834},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url    = {https://arxiv.org/abs/2612.30834}
 }
 ```
